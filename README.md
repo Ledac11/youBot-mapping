@@ -33,6 +33,9 @@ python keyboard_controlled_mapper.py
 | **SPACE** | Immediate Stop |
 | **ESC / Q** | Quit and Save Map (`youbot_map_5x5.png`) |
 
+## Generated Map Example
+![youBot Map](youbot_map_5x5.png)
+
 ## 📂 File Structure
 - `keyboard_controlled_mapper.py`: **Main Entry Point**. Handles keyboard input, youBot kinematics, and the mapping logic.
 - `lidar_pointcloud_360.py`: Handles LiDAR data acquisition, coordinate transformation, and clustering.
@@ -44,3 +47,6 @@ The map is currently configured for a **5m x 5m** area. You can adjust the resol
 - `MAP_SIZE_X_M`: Width of the map in meters.
 - `MAP_SIZE_Y_M`: Height of the map in meters.
 - `MAP_RESOLUTION`: Size of each grid cell in meters (default is 0.05m).
+
+## Generated Map Example
+![Orientation of view while doing mapping](layout_map.png)
