@@ -43,8 +43,6 @@ python keyboard_controlled_mapper.py
 ## 📂 File Structure
 - `keyboard_controlled_mapper.py`: **Main Entry Point**. Handles keyboard input, youBot kinematics, and the mapping logic.
 - `lidar_pointcloud_360.py`: Handles LiDAR data acquisition, coordinate transformation, and clustering.
-- `movement.py`: Contains the mecanum inverse kinematics used by the controller.
-- `grid_utils.py`: Helper functions for occupancy grid operations.
 
 ## ⚙️ Configuration
 The map is currently configured for a **5m x 5m** area. You can adjust the resolution or size by modifying the constants at the top of `keyboard_controlled_mapper.py`:
