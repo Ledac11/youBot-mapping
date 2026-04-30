@@ -44,9 +44,6 @@ python keyboard_controlled_mapper.py
 ## Generated Autonomous Method Map Example
 ![Autonomous Mapping](hector_slam_auto_map.png)
 
-## 📂 File Structure
-- `keyboard_controlled_mapper.py`: **Main Entry Point**. Handles keyboard input, youBot kinematics, and the mapping logic.
-- `lidar_pointcloud_360.py`: Handles LiDAR data acquisition, coordinate transformation, and clustering.
 
 ## ⚙️ Configuration
 The map is currently configured for a **5m x 5m** area. You can adjust the resolution or size by modifying the constants at the top of `keyboard_controlled_mapper.py`:
