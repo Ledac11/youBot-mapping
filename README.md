@@ -14,6 +14,10 @@ Ensure you have Python 3.x installed along with the following dependencies:
 ```bash
 pip install coppeliasim-zmqremoteapi-client numpy matplotlib pynput Pillow
 ```
+## Set Up
+To run this project you need to have coppeliaSim installed. You can download it from the official website: https://www.coppeliarobotics.com/.
+After that, open `youbot_env.ttt` scene in coppeliaSim.
+
 
 ## 🎮 How to Move the Robot
 To drive the robot and start mapping, run the main script:
