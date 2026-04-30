@@ -1,0 +1,76 @@
+# HECTOR SLAM (mapping unknown environment) — single-flow pseudocode
+
+initialize():
+  map = OccupancyGrid(resolution, size, start_xy)
+  slam = HectorSlamProcessor(map, multi_res_levels)
+  slam.setUpdateFactors(free=update_factor_free, occ=update_factor_occupied)
+  slam.setMapUpdateThresholds(dist=map_update_distance_thresh,
+                              angle=map_update_angle_thresh)
+  last_map_update_pose = INVALID
+  last_pose = (0, 0, 0)  # x,y,yaw
+
+on_initialpose(msg):
+  last_pose = (msg.x, msg.y, yaw(msg.orientation))
+
+on_laserscan(scan_msg):
+  # 1) Pose hint (initial guess)
+  pose_hint =
+    if TF(map->base) available at scan time: TF_pose(map->base)
+    else: last_pose
+
+  # 2) Build scan point set (DataContainer)
+  points = []
+  for i in 0..scan_msg.count-1:
+    r = scan_msg.ranges[i]
+    if r < laser_min_dist or r > laser_max_dist: continue
+    a = scan_msg.angle_min + i * scan_msg.angle_increment
+    points.append( (r*cos(a), r*sin(a)) )
+  scan = DataContainer(points)
+
+  # 3) Scan matching (refine pose by aligning scan to current map)
+  if map_with_known_poses:
+    pose_est = pose_hint
+  else:
+    pose_est, cov = scan_to_map_match_multi_res(map, scan, pose_hint)
+
+  last_pose = pose_est
+
+  # 4) Update map only if moved enough (or if forced)
+  if last_map_update_pose is INVALID OR
+     distance(pose_est, last_map_update_pose) > map_update_distance_thresh OR
+     angle_diff(pose_est.yaw, last_map_update_pose.yaw) > map_update_angle_thresh:
+
+    # Raycast update: free along rays, occupied at endpoints
+    for each point p_laser in scan.points:
+      p_world = transform(p_laser, pose_est)
+
+      # Mark cells along the line robot->endpoint as FREE
+      for each cell c on line(pose_est.xy -> p_world.xy):
+        map.updateCell(c, "FREE", factor=update_factor_free)
+
+      # Mark endpoint cell as OCCUPIED
+      map.updateCell(cellAt(p_world.xy), "OCCUPIED", factor=update_factor_occupied)
+
+    last_map_update_pose = pose_est
+
+  # 5) Publish outputs (pose, map, TF)
+  publish_pose(last_pose)
+  publish_map(map)
+  publish_tf(map->base using last_pose)
+
+
+function scan_to_map_match_multi_res(map, scan, pose_init):
+  pose = pose_init
+  for level from COARSE to FINE:
+    for iter in 1..max_iterations[level]:
+      # transform scan by current pose
+      world_pts = [ transform(p, pose) for p in scan.points ]
+
+      # compute alignment step using map occupancy gradients (scan-to-map)
+      error, J = buildErrorAndJacobian(world_pts, map[level])
+      delta = solve( (J^T*J) * delta = (J^T * error) )
+
+      pose = pose + delta
+      if norm(delta) < epsilon: break
+  cov = inverse_approx(J^T*J)
+  return pose, cov

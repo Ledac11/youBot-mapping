@@ -65,6 +65,11 @@ L_THRESH =  0.5
 # ── Helper functions ──────────────────────────────────────────────────────────
 def unicycle_to_mecanum(vx_r: float, vy_r: float, omega: float):
     """Convert (vx, vy, omega) → (wFL, wRL, wRR, wFR) in rad/s for youBot."""
+    # Negate inputs to match the scene's coordinate system orientation
+    vx_r = -vx_r
+    vy_r = -vy_r
+    omega = -omega
+
     a = LX + LY
     r = WHEEL_RADIUS
     wFL = (1 / r) * (vx_r - vy_r - a * omega)
@@ -185,9 +190,8 @@ class LidarMapper:
 
             from PIL import Image
             pil_img = Image.fromarray(img_u8, mode='RGB')
-            pil_img = pil_img.resize((1000, 1000), resample=Image.NEAREST)
             pil_img.save(filename)
-            print(f"[Mapper] Saved → {filename}")
+            print(f"[Mapper] Saved → {filename} (original size)")
         except Exception as e:
             print(f"[Mapper] save_map failed: {e}")
 
@@ -409,6 +413,15 @@ def main():
     print("  youBot  |  Keyboard-Controlled 360° LiDAR Mapper")
     print("=" * 70)
 
+    # Start simulation
+    client_main = RemoteAPIClient(args.host, args.port)
+    sim_main = client_main.require('sim')
+    try:
+        sim_main.startSimulation()
+        print("[Main] Simulation started.")
+    except Exception as e:
+        print(f"[Main] Warning: Could not start simulation: {e}")
+
     # Initialize components
     mapper = LidarMapper(host=args.host, port=args.port)
     ctrl   = KeyboardController(host=args.host, port=args.port)
@@ -440,6 +453,16 @@ def main():
         pass
     finally:
         print("\n[Main] Shutting down...")
+        
+        # Stop simulation
+        try:
+            client = RemoteAPIClient(args.host, args.port)
+            sim = client.require('sim')
+            sim.stopSimulation()
+            print("[Main] Simulation stopped.")
+        except Exception:
+            pass
+
         ctrl.close()
         ctrl_thread.join(timeout=2.0)
         listener.stop()
