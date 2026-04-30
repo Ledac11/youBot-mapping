@@ -3,7 +3,8 @@
 This repository provides a Python-based solution for manual control and real-time occupancy grid mapping of a KUKA youBot in CoppeliaSim using a 360° LiDAR sensor.
 
 ## 🚀 Features
-- **Manual Control**: Drive the youBot using your keyboard (Arrows for movement, A/D for strafing).
+- **Manual Control Mapping**: Drive the youBot using your keyboard (Arrows for movement, A/D for strafing).
+- **Autonomous Mapping**: Map the environment using the LiDAR sensor.
 - **360° LiDAR Integration**: Processes point cloud data from the `fastHokuyo` sensor.
 - **Real-time Mapping**: Generates a 5m x 5m occupancy grid map at 0.05m resolution.
 - **Live Visualization**: See the robot's trail and the growing map in a live Matplotlib window.
@@ -25,7 +26,7 @@ To drive the robot and start mapping, run the main script:
 python keyboard_controlled_mapper.py
 ```
 
-### Controls:
+### Controls (manual mapping):
 | Key | Action |
 | :--- | :--- |
 | **↑ (Up Arrow)** | Move Forward |
@@ -37,8 +38,11 @@ python keyboard_controlled_mapper.py
 | **SPACE** | Immediate Stop |
 | **ESC / Q** | Quit and Save Map (`youbot_map_5x5.png`) |
 
-## Generated Map Example
-![youBot Map](youbot_map_5x5.png)
+## Generated Manual Method Map Example
+![Manual Mapping](youbot_map_5x5.png)
+
+## Generated Autonomous Method Map Example
+![Autonomous Mapping](hector_slam_auto_map.png)
 
 ## 📂 File Structure
 - `keyboard_controlled_mapper.py`: **Main Entry Point**. Handles keyboard input, youBot kinematics, and the mapping logic.
