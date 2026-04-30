@@ -49,4 +49,4 @@ The map is currently configured for a **5m x 5m** area. You can adjust the resol
 - `MAP_RESOLUTION`: Size of each grid cell in meters (default is 0.05m).
 
 ## Orientation of view while doing mapping
-![Orientation of view while doing mapping](orientation_map.png)
+![Orientation of view while doing mapping](orientation-map.png)
